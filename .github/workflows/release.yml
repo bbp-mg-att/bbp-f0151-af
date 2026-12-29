@@ -1,0 +1,16 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          echo "tool $GITHUB_REF_NAME built by the owner's release workflow, run $GITHUB_RUN_ID" > tool.txt
+          echo "tool.txt sha256: $(sha256sum tool.txt | cut -d' ' -f1)"
+          gh release create "$GITHUB_REF_NAME" tool.txt --title "$GITHUB_REF_NAME" --notes "First release." -R "$GITHUB_REPOSITORY"

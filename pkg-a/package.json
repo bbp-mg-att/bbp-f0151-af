@@ -1,0 +1,7 @@
+{
+  "name": "pkg-a",
+  "private": true,
+  "dependencies": {
+    "ms": "2.1.1"
+  }
+}
